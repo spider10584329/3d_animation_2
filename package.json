@@ -1,0 +1,90 @@
+{
+  "name": "my-3d-grid",
+  "private": true,
+  "version": "0.0.0",
+  "description": "3D Warehouse Visualization App",
+  "author": "Your Name",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "build:protected": "node scripts/build-protected.js",
+    "obfuscate:main": "node scripts/obfuscate.js",
+    "obfuscate:renderer": "node scripts/obfuscate-renderer.js",
+    "compile:bytecode": "node scripts/compile-bytecode.js",
+    "lint": "eslint .",
+    "start": "electron .",
+    "start:protected": "electron dist/main-loader.js",
+    "electron-dev": "concurrently \"npm run dev\" \"timeout /t 5 && cross-env NODE_ENV=development electron .\"",
+    "electron-pack": "npm run build:protected && electron-builder",
+    "electron-pack:secure": "npm run build:protected && electron-builder --config electron-builder-secure.json",
+    "server": "cd server && npm start",
+    "server-dev": "cd server && npm run dev",
+    "realtime-dev": "concurrently \"npm run server-dev\" \"npm run dev\"",
+    "realtime-electron": "concurrently \"npm run server\" \"npm start\"",
+    "preview": "vite preview"
+  },
+  "main": "main.cjs",
+  "dependencies": {
+    "@react-three/drei": "^10.5.0",
+    "@react-three/fiber": "^9.2.0",
+    "cors": "^2.8.5",
+    "express": "^4.18.2",
+    "mssql": "^11.0.1",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "react-icons": "^5.5.0",
+    "three": "^0.178.0",
+    "ws": "^8.14.2",
+    "xlsx": "^0.18.5"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.30.1",
+    "@types/react": "^19.1.8",
+    "@types/react-dom": "^19.1.6",
+    "@vitejs/plugin-react": "^4.6.0",
+    "bytenode": "^1.5.7",
+    "concurrently": "^8.2.2",
+    "cross-env": "^7.0.3",
+    "electron": "^37.2.3",
+    "electron-builder": "^24.13.3",
+    "eslint": "^9.30.1",
+    "eslint-plugin-react-hooks": "^5.2.0",
+    "eslint-plugin-react-refresh": "^0.4.20",
+    "glob": "^11.0.3",
+    "globals": "^16.3.0",
+    "javascript-obfuscator": "^4.1.1",
+    "terser-webpack-plugin": "^5.3.14",
+    "vite": "^7.0.4",
+    "wait-on": "^7.2.0",
+    "webpack-obfuscator": "^3.5.1"
+  },
+  "build": {
+    "appId": "com.yourcompany.3d-warehouse",
+    "productName": "3D Warehouse",
+    "directories": {
+      "output": "dist-electron"
+    },
+    "files": [
+      "dist/**/*",
+      "main.cjs",
+      "preload.js",
+      "package.json",
+      "public/**/*"
+    ],
+    "extraResources": [
+      {
+        "from": "public",
+        "to": "public"
+      }
+    ],
+    "win": {
+      "target": "nsis"
+    },
+    "mac": {
+      "target": "dmg"
+    },
+    "linux": {
+      "target": "AppImage"
+    }
+  }
+}

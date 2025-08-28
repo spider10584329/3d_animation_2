@@ -1,0 +1,89 @@
+{
+  "appId": "com.yourcompany.3d-warehouse",
+  "productName": "3D Warehouse",
+  "directories": {
+    "output": "dist-electron",
+    "buildResources": "dist"
+  },
+  "files": [
+    "dist/**/*",
+    "!dist/**/*.map",
+    "!dist/**/*.ts",
+    "!dist/**/*.tsx"
+  ],
+  "extraFiles": [
+    {
+      "from": "dist/protection",
+      "to": "Resources/protection"
+    }
+  ],
+  "win": {
+    "target": [
+      {
+        "target": "nsis",
+        "arch": ["x64"]
+      }
+    ],
+    "icon": "dist/assets/icon.ico",
+    "requestedExecutionLevel": "requireAdministrator",
+    "verifyUpdateCodeSignature": true
+  },
+  "mac": {
+    "target": [
+      {
+        "target": "dmg",
+        "arch": ["x64", "arm64"]
+      }
+    ],
+    "icon": "dist/assets/icon.icns",
+    "hardenedRuntime": true,
+    "gatekeeperAssess": false,
+    "entitlements": "build/entitlements.mac.plist",
+    "entitlementsInherit": "build/entitlements.mac.plist"
+  },
+  "linux": {
+    "target": [
+      {
+        "target": "AppImage",
+        "arch": ["x64"]
+      }
+    ],
+    "icon": "dist/assets/icon.png"
+  },
+  "nsis": {
+    "oneClick": false,
+    "allowToChangeInstallationDirectory": true,
+    "createDesktopShortcut": true,
+    "createStartMenuShortcut": true,
+    "shortcutName": "3D Warehouse",
+    "include": "build/installer.nsh",
+    "deleteAppDataOnUninstall": true
+  },
+  "dmg": {
+    "title": "3D Warehouse Installer",
+    "backgroundColor": "#ffffff",
+    "window": {
+      "width": 540,
+      "height": 380
+    },
+    "contents": [
+      {
+        "x": 410,
+        "y": 190,
+        "type": "link",
+        "path": "/Applications"
+      },
+      {
+        "x": 130,
+        "y": 190,
+        "type": "file"
+      }
+    ]
+  },
+  "publish": null,
+  "compression": "maximum",
+  "removePackageScripts": true,
+  "buildDependenciesFromSource": false,
+  "nodeGypRebuild": false,
+  "buildVersion": "1.0.0"
+}
